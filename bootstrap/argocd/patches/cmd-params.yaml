@@ -4,3 +4,7 @@ metadata:
   name: argocd-cmd-params-cm
 data:
   server.insecure: "true"
+  # Compare by asking Kubernetes what an apply would change (server-side diff). Without this, apps with
+  # ServerSideApply=true use Argo CD's discontinued structured-merge diff, which showed four apps' database StatefulSets as
+  # OutOfSync for good and re-synced it every 5 minutes. Restart argocd-application-controller after changing it.
+  controller.diff.server.side: "true"
