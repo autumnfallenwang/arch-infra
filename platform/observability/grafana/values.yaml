@@ -34,9 +34,20 @@ ingress:
     - grafana.arch.internal
   path: /
 
-# Default admin user is "admin"; password auto-generated, in secret `grafana`.
-# Retrieve with:
-#   kubectl -n observability get secret grafana -o jsonpath='{.data.admin-password}' | base64 -d
+# The admin login comes from a secret made by hand, not from the chart. Without this, the chart makes up a new
+# password every time Argo CD renders it, which replaced the Grafana pod daily and on every push to this repo.
+#
+# Grafana reads the password only when it creates its database (a new, empty volume). After that the login lives in
+# Grafana's database: change it in the UI, or with
+#   kubectl -n observability exec deploy/grafana -c grafana -- grafana cli admin reset-admin-password '<new password>'
+#
+# On a new cluster, create the secret before the first sync:
+#   kubectl -n observability create secret generic grafana-admin \
+#     --from-literal=admin-user=admin --from-literal=admin-password="$(openssl rand -hex 20)"
+admin:
+  existingSecret: grafana-admin
+  userKey: admin-user
+  passwordKey: admin-password
 
 # ── Dashboards and alert rules, as code ────────────────────────────────────────────────────────
 # Source of truth: homeparentcontrol/deploy/observability/ (README there). Copied here because this
