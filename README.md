@@ -36,6 +36,7 @@ Loki's API has no login either, so it has no Ingress and only pods use it, at
 |---|---|---|---|
 | llmgw | **Models.** One place to reach LLMs: routing, logins, limits, usage | http://llmgw.llmgw.svc.cluster.local (arch and pods only) | [llm-gateway](https://github.com/autumnfallenwang/llm-gateway) |
 | mcpgw | **Tools.** Web search and page reading over MCP, for the home apps | http://mcpgw.mcpgw.svc.cluster.local (home apps only) | [mcpgw](https://github.com/autumnfallenwang/mcpgw) |
+| homeportal | One sign-in for the home apps, and who may open which app | http://homeportal.arch.internal | [homeportal](https://github.com/autumnfallenwang/homeportal) |
 | homestorm | Brainstorm with several models at once, with you as chair | http://homestorm.arch.internal | [homestorm](https://github.com/autumnfallenwang/homestorm) |
 | homecal | Smart family calendar | http://homecal.arch.internal | [homecal](https://github.com/autumnfallenwang/homecal) |
 | homenews | Personal AI news intelligence | http://homenews.arch.internal | [homenews](https://github.com/autumnfallenwang/homenews) |

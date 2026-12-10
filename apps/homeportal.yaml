@@ -1,0 +1,34 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: homeportal
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/autumnfallenwang/homeportal.git
+    targetRevision: main
+    path: deploy/chart
+    helm:
+      releaseName: homeportal
+      valueFiles:
+        - values.yaml
+      # The GHA workflow (bump-arch-infra job) rewrites BOTH api.image.tag and
+      # web.image.tag to the same commit SHA on every successful main build, so
+      # ArgoCD rolls api + web together. The images are public on GHCR (set
+      # on each package's settings page), so the cluster needs no pull secret.
+      parameters:
+        - name: api.image.tag
+          value: "62b641aea8c11565cacc9fecf7127a3a7a66d15c"
+        - name: web.image.tag
+          value: "62b641aea8c11565cacc9fecf7127a3a7a66d15c"
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: homeportal
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
