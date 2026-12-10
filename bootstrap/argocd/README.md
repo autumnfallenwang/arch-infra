@@ -17,6 +17,20 @@ kubectl apply -k bootstrap/argocd/ --server-side --force-conflicts
 `--server-side` is required: Argo CD's CRDs exceed the 262144-byte annotation
 limit used by client-side apply.
 
+## Change a setting in `patches/cmd-params.yaml`
+
+Argo CD doesn't manage this folder itself, so apply it by hand as above. Then restart the controller, and
+hard-refresh the apps, because it keeps using cached comparisons until then:
+
+```sh
+kubectl -n argocd rollout restart statefulset/argocd-application-controller
+kubectl -n argocd annotate applications --all argocd.argoproj.io/refresh=hard --overwrite
+```
+
+## Every app should show Synced
+
+If an app stays `OutOfSync` for more than a few minutes, look into it. Don't write it off as noise.
+
 ## Upgrade Argo CD
 
 ```sh
