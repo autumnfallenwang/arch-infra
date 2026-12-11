@@ -19,9 +19,9 @@ spec:
       # on each package's settings page), so the cluster needs no pull secret.
       parameters:
         - name: api.image.tag
-          value: "3311ff283661719b8e2f0d983d2740d5c467d280"
+          value: "d4f4a3623b3413b206d4a736a2421d3362ad4404"
         - name: web.image.tag
-          value: "3311ff283661719b8e2f0d983d2740d5c467d280"
+          value: "d4f4a3623b3413b206d4a736a2421d3362ad4404"
   destination:
     server: https://kubernetes.default.svc
     namespace: homeportal
