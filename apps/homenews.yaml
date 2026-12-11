@@ -23,9 +23,9 @@ spec:
       # public, so expect ImagePullBackOff briefly on first sync.
       parameters:
         - name: api.image.tag
-          value: "fd72773d0bcff59ad78c4983c3a2169af0d469b6"
+          value: "f6162ee8454d7b5b9f9fa5495c6796ba8c3af28c"
         - name: web.image.tag
-          value: "fd72773d0bcff59ad78c4983c3a2169af0d469b6"
+          value: "f6162ee8454d7b5b9f9fa5495c6796ba8c3af28c"
   destination:
     server: https://kubernetes.default.svc
     namespace: homenews
