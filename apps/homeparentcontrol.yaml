@@ -44,9 +44,9 @@ spec:
         # image bakes NEXT_PUBLIC_API_URL at build time and the contract
         # evolves in lockstep (R9), so api and web must roll together.
         - name: api.image.tag
-          value: 64cf193e08d332b1f6e227ecebd4e041f4e73397
+          value: 2846d8575721cf02c2d51bb5e5b0f3784dae417c
         - name: web.image.tag
-          value: 64cf193e08d332b1f6e227ecebd4e041f4e73397
+          value: 2846d8575721cf02c2d51bb5e5b0f3784dae417c
         # ⚠️ Stays "false" until `homeparentcontrol-secrets` exists. A
         # pre-upgrade hook that cannot read DATABASE_URL fails the entire
         # sync before the database is created, which reads as a broken
