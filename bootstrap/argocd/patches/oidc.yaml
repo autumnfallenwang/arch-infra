@@ -1,0 +1,30 @@
+# Sign in through homeportal (homeportal ADR 0014): "Log in via Portal" on Argo CD's login page. Only a portal admin
+# gets in, and the portal asks for the password again when it wasn't given in the last 15 minutes. The local `admin`
+# login stays as the way in when the portal is down.
+#
+# The client secret is in the Secret `argocd-portal-oidc` (key `clientSecret`, label
+# app.kubernetes.io/part-of=argocd), made by hand with the same value as the portal's OIDC_CLIENTS entry. Plain HTTP
+# on the LAN, as everything on arch.internal (homeportal D3).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cm
+data:
+  url: http://argocd.arch.internal
+  oidc.config: |
+    name: Portal
+    issuer: http://homeportal-api.arch.internal/api/oidc
+    clientID: argocd
+    clientSecret: $argocd-portal-oidc:clientSecret
+    requestedScopes: ["openid", "profile", "email", "groups"]
+---
+# A portal admin is an Argo CD admin; anyone else signed in through the portal can do nothing.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-rbac-cm
+data:
+  policy.default: ""
+  policy.csv: |
+    g, portal-admin, role:admin
+  scopes: "[groups]"

@@ -10,3 +10,4 @@ resources:
 
 patches:
   - path: patches/cmd-params.yaml
+  - path: patches/oidc.yaml
