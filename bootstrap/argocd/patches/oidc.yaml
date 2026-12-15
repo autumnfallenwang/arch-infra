@@ -5,6 +5,10 @@
 # The client secret is in the Secret `argocd-portal-oidc` (key `clientSecret`, label
 # app.kubernetes.io/part-of=argocd), made by hand with the same value as the portal's OIDC_CLIENTS entry. Plain HTTP
 # on the LAN, as everything on arch.internal (homeportal D3).
+#
+# Signing out (homeportal ADR 0015): Argo CD asks the portal's userinfo at most a minute apart
+# (enableUserInfoGroups), and the portal refuses once its session has ended, so a portal sign-out ends Argo CD's
+# session within a minute. Its own Log out signs out of the portal too (logoutURL), then comes back here.
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -17,6 +21,10 @@ data:
     clientID: argocd
     clientSecret: $argocd-portal-oidc:clientSecret
     requestedScopes: ["openid", "profile", "email", "groups"]
+    enableUserInfoGroups: true
+    userInfoPath: /userinfo
+    userInfoCacheExpiration: 1m
+    logoutURL: http://homeportal-api.arch.internal/api/oidc/end-session?id_token_hint={{token}}&post_logout_redirect_uri={{logoutRedirectURL}}
 ---
 # A portal admin is an Argo CD admin; anyone else signed in through the portal can do nothing.
 apiVersion: v1

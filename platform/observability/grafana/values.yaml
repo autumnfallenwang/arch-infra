@@ -55,6 +55,10 @@ admin:
 #
 # The client secret is GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET in the Secret `grafana-portal-oidc`, made by hand with the
 # same value as the portal's OIDC_CLIENTS entry. Plain HTTP on the LAN, as everything on arch.internal (homeportal D3).
+#
+# Signing out (homeportal ADR 0015): the portal gives Grafana one-minute access tokens and a refresh token that ends
+# with the portal session, so a portal sign-out ends Grafana's session within a minute (use_refresh_token). Signing out
+# of Grafana signs out of the portal (signout_redirect_url; Grafana adds the id_token_hint), then comes back to /login.
 envFromSecret: grafana-portal-oidc
 grafana.ini:
   server:
@@ -76,6 +80,8 @@ grafana.ini:
     role_attribute_path: "contains(groups[*], 'portal-admin') && 'Admin'"
     role_attribute_strict: true
     allow_assign_grafana_admin: false
+    use_refresh_token: true
+    signout_redirect_url: http://homeportal-api.arch.internal/api/oidc/end-session?client_id=grafana&post_logout_redirect_uri=http%3A%2F%2Fgrafana.arch.internal%2Flogin
 
 # ── Dashboards and alert rules, as code ────────────────────────────────────────────────────────
 # Source of truth: homeparentcontrol/deploy/observability/ (README there). Copied here because this
