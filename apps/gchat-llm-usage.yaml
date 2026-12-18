@@ -17,7 +17,7 @@ spec:
       # needs no pull secret.
       parameters:
         - name: image.tag
-          value: "27d98f46c0fe4dc62b1aad453f4554178c0f954a"
+          value: "f7626dbdb7a6c1f4c97703780b82f1778082ef28"
   destination:
     server: https://kubernetes.default.svc
     namespace: gchat-llm-usage
