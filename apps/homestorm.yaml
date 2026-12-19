@@ -19,9 +19,9 @@ spec:
       # inherit the public repo's visibility), so the cluster needs no pull secret.
       parameters:
         - name: api.image.tag
-          value: "661ba9dc60e7f8002ee026bc6c691490ff7b6f3c"
+          value: "31107b0a81c8a8f9ea8984906c40952ed8da7180"
         - name: web.image.tag
-          value: "661ba9dc60e7f8002ee026bc6c691490ff7b6f3c"
+          value: "31107b0a81c8a8f9ea8984906c40952ed8da7180"
         # Off: the api applies its migrations at boot (see deploy/chart/values.yaml).
         - name: migrate.enabled
           value: "false"
