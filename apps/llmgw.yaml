@@ -18,7 +18,7 @@ spec:
       # until the first build completes — expect ImagePullBackOff briefly on first sync.
       parameters:
         - name: image.tag
-          value: "c4d20f83fd04426ee5cd27eabd6a4e4fc833f633"
+          value: "009129aecb9768c961a3c69138917f602889e04c"
   destination:
     server: https://kubernetes.default.svc
     namespace: llmgw
